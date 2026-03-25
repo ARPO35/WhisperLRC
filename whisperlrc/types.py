@@ -15,7 +15,7 @@ class WordItem:
 class TokenItem:
     token_id: int
     token_text: str
-    confidence: None = None
+    confidence: float | None = None
 
 
 @dataclass

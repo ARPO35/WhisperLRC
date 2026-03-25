@@ -201,6 +201,8 @@ def _toml_scalar(value: Any) -> str:
         return "true" if value else "false"
     if isinstance(value, int):
         return str(value)
+    if isinstance(value, float):
+        return repr(value)
     if isinstance(value, str):
         return _toml_quote(value)
     raise TypeError(f"不支持的 TOML 标量类型: {type(value)}")
@@ -214,7 +216,7 @@ def _toml_list(values: list[Any]) -> str:
     if all(isinstance(v, dict) for v in values):
         rendered_items: list[str] = []
         for item in values:
-            pairs = [f"{k} = {_toml_scalar(v)}" for k, v in item.items() if isinstance(v, (str, int, bool))]
+            pairs = [f"{k} = {_toml_scalar(v)}" for k, v in item.items() if isinstance(v, (str, int, float, bool))]
             rendered_items.append("{ " + ", ".join(pairs) + " }")
         return "[\n  " + ",\n  ".join(rendered_items) + "\n]"
     return "[" + ", ".join(_toml_scalar(v) for v in values) + "]"
